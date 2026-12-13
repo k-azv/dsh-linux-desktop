@@ -106,8 +106,7 @@ it.each(['mac-arm64', 'mac-x64', 'win-x64', 'linux-x64'] as const)('prepares %s 
     schemaVersion: 1, node: linux ? '24.17.0' : '24.18.1', pnpm: '11.7.0',
   })
   expect(state.preparePrimary).toHaveBeenCalledWith({ deferSmoke: windows })
-  if (windows) expect(state.commandLink).not.toHaveBeenCalled()
-  else if (linux) expect(state.commandLink).not.toHaveBeenCalled()
+  if (!target.startsWith('mac-')) expect(state.commandLink).not.toHaveBeenCalled()
   else expect(state.commandLink).toHaveBeenCalledWith(join(runtime, 'cli'), target === 'mac-arm64' ? 'arm64' : 'x64', '12.0')
   if (linux) {
     expect(state.execFileSync).toHaveBeenCalledWith(

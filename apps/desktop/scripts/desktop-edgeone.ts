@@ -1,15 +1,11 @@
 /** Submit one production fixed-installer cache purge to EdgeOne. */
 import type { teo } from 'tencentcloud-sdk-nodejs-teo'
-import { desktopLatestInstallerFilename, requiredEnvironmentValue, resolveDesktopAutoUpdateEnvironment, resolveDesktopUploadConfig, type DesktopAutoUpdateTarget } from './desktop-auto-update-environment.mjs'
+import type { DesktopPackageTargetName } from './package-target.ts'
+import type { DesktopPurgeConfig } from '@deepseek-ai/dsh-desktop-publisher/desktop-purge-types.ts'
+import { desktopLatestInstallerFilename, requiredEnvironmentValue, resolveDesktopAutoUpdateEnvironment, resolveDesktopUploadConfig } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { desktopTargetPlatform } from './desktop-build-paths.mjs'
 
-/** Validated production destination and credentials; never serialize this value. */
-export interface DesktopPurgeConfig {
-  readonly zoneId: string
-  readonly publicUrl: string
-  readonly secretId: string
-  readonly secretKey: string
-}
+export type { DesktopPurgeConfig } from '@deepseek-ai/dsh-desktop-publisher/desktop-purge-types.ts'
 
 /** The single SDK operation needed to submit a purge. */
 export type DesktopPurgeClient = Pick<InstanceType<typeof teo.v20220901.Client>, 'CreatePurgeTask'>
@@ -22,7 +18,7 @@ export type DesktopPurgeClient = Pick<InstanceType<typeof teo.v20220901.Client>,
  * @returns Validated destination and credentials.
  */
 export function resolveDesktopPurgeConfig(
-  env: NodeJS.ProcessEnv, target: DesktopAutoUpdateTarget, publicUrl?: string,
+  env: NodeJS.ProcessEnv, target: DesktopPackageTargetName, publicUrl?: string,
 ): DesktopPurgeConfig {
   if (resolveDesktopAutoUpdateEnvironment(env) !== 'production') throw new DesktopPurgeError('desktop purge: production is required')
   const { platform, arch } = desktopTargetPlatform(target)
