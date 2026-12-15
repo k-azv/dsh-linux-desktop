@@ -1,4 +1,7 @@
-import type { DesktopAutoUpdateTarget } from './desktop-auto-update-environment.mjs'
+import type { DesktopAutoUpdateTarget } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
+
+/** Targets supported by the local packaging pipeline. */
+export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'
 
 /** Directory name of one supported Desktop build target, including unsigned Linux distributions. */
 export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'
@@ -48,10 +51,32 @@ export function desktopTargetBuildPaths(target: DesktopBuildTarget, environment?
  * @param target - Supported Desktop target name.
  * @returns Platform and architecture of the prepared payload.
  */
+<<<<<<< HEAD
 export function desktopTargetPlatform(target: DesktopBuildTarget): {
   readonly platform: 'darwin' | 'win32' | 'linux'
   readonly arch: 'arm64' | 'x64'
+=======
+export function desktopTargetPlatform<T extends DesktopBuildTarget>(target: T): {
+  readonly platform: T extends 'linux-x64' ? 'linux' : T extends 'win-x64' ? 'win32' : 'darwin'
+  readonly arch: T extends 'mac-arm64' ? 'arm64' : 'x64'
+>>>>>>> dsh-v0.3.0-rc.2
 }
+
+/**
+ * Locate Electron in the extracted target distribution.
+ * @param directory Extracted Electron directory.
+ * @param platform Target operating system.
+ * @returns Electron executable path.
+ */
+export function preparedElectronExecutable(directory: string, platform: 'darwin' | 'linux' | 'win32'): string
+
+/**
+ * Locate the executable and resources installed by electron-builder's directory target.
+ * @param artifacts Target artifact output directory.
+ * @param target Desktop build target.
+ * @returns Paths used to smoke the assembled application.
+ */
+export function unpackedDesktopPaths(artifacts: string, target: DesktopBuildTarget): { executable: string, resources: string }
 
 /**
  * Resolve the paths owned by the target selected in a packaging environment.

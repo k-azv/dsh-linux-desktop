@@ -16,7 +16,12 @@ import { dirname, join } from 'node:path'
 import { createDevelopmentProjectMetadata } from '../src/project-manager.ts'
 import type { DesktopRelease } from '../src/release.ts'
 import { DESKTOP_RUNTIME_FILE, type DesktopRuntimeDescriptor } from '../src/runtime-tree.ts'
+<<<<<<< HEAD
 import { desktopTargetPlatform, type DesktopBuildTarget } from './desktop-build-paths.mjs'
+=======
+import type { DesktopBuildTarget } from './desktop-build-paths.mjs'
+import { desktopTargetPlatform } from './desktop-build-paths.mjs'
+>>>>>>> dsh-v0.3.0-rc.2
 
 interface PackageManifest {
   readonly name?: string
