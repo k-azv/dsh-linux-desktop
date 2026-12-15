@@ -1,7 +1,7 @@
 /** Validate the assembled application, including native Office conversion outside ASAR. */
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { desktopArtifactOutput, resolveDesktopBuildTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
+import { desktopArtifactOutput, resolveDesktopBuildTarget, resolveDesktopTargetBuildPaths, unpackedDesktopPaths } from './desktop-build-paths.mjs'
 import { readDesktopRuntime, verifyDesktopRuntime } from '../src/runtime-tree.ts'
 import { verifyWindowsCode } from './windows-runtime-signature.mjs'
 import { smokePreparedRuntime } from './smoke-prepared-runtime.ts'
@@ -13,6 +13,7 @@ const target = resolveDesktopBuildTarget()
 const windows = target === 'win-x64'
 const linux = target === 'linux-x64'
 const artifacts = desktopArtifactOutput(paths, { unsigned: values.unsigned, skipNotarization: values['skip-notarization'] }).directory
+<<<<<<< HEAD
 
 function applicationDirectory(): string {
   if (windows) return join(artifacts, 'win-unpacked')
@@ -42,3 +43,10 @@ const descriptor = linux
 if (windows && !values.unsigned) await verifyWindowsCode(application)
 await smokePreparedRuntime(linux ? join(resources, 'dsh') : join(resources, 'app.asar', 'dsh'),
   executable, join(resources, 'runtime'), descriptor)
+=======
+const { executable, resources } = unpackedDesktopPaths(artifacts, target)
+const descriptor = await verifyDesktopRuntime(paths.dsh, readDesktopRuntime(paths.dsh).release.version,
+  resolveDesktopPackageTarget(target))
+if (windows && !values.unsigned) await verifyWindowsCode(dirname(executable))
+await smokePreparedRuntime(join(resources, 'app.asar', 'dsh'), executable, join(resources, 'runtime'), descriptor)
+>>>>>>> dsh-v0.3.0-rc.2

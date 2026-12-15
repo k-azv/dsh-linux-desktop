@@ -2,8 +2,14 @@
 
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+<<<<<<< HEAD
 import { createDesktopCos } from './desktop-cos.ts'
 import { requiredEnvironmentValue, resolveDesktopAutoUpdateEnvironment, resolveDesktopUploadConfig, type DesktopAutoUpdateTarget } from './desktop-auto-update-environment.mjs'
+=======
+import type { DesktopPackageTargetName } from './package-target.ts'
+import { createDesktopCos } from '@deepseek-ai/dsh-desktop-publisher/desktop-cos.ts'
+import { requiredEnvironmentValue, resolveDesktopAutoUpdateEnvironment, resolveDesktopUploadConfig } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
+>>>>>>> dsh-v0.3.0-rc.2
 import { desktopTargetPlatform } from './desktop-build-paths.mjs'
 import { loadDesktopPackageEnvironment } from './desktop-package-environment.mjs'
 import { createDesktopUploadPlan, type DesktopUploadPlan } from './desktop-upload-plan.ts'

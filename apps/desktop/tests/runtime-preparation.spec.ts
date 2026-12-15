@@ -74,8 +74,12 @@ beforeEach(() => {
     mkdirSync(pnpm, { recursive: true })
     writeFileSync(join(pnpm, 'pnpm.mjs'), '')
     writeFileSync(join(root, 'runtime.json'), JSON.stringify({
+<<<<<<< HEAD
       desktopVersion: '1.0.0',
       platform: fixturePlatform(state.target),
+=======
+      desktopVersion: '1.0.0', platform: { 'win-x64': 'win32', 'mac-x64': 'darwin', 'mac-arm64': 'darwin', 'linux-x64': 'linux' }[state.target],
+>>>>>>> dsh-v0.3.0-rc.2
       arch: state.target === 'mac-arm64' ? 'arm64' : 'x64',
       python: '3.12.14', node: '24.17.0', pnpm: state.pnpm, pythonPackages: { numpy: '2.3.5' },
     }))
@@ -106,8 +110,12 @@ it.each(['mac-arm64', 'mac-x64', 'win-x64', 'linux-x64'] as const)('prepares %s 
     schemaVersion: 1, node: linux ? '24.17.0' : '24.18.1', pnpm: '11.7.0',
   })
   expect(state.preparePrimary).toHaveBeenCalledWith({ deferSmoke: windows })
+<<<<<<< HEAD
   if (windows) expect(state.commandLink).not.toHaveBeenCalled()
   else if (linux) expect(state.commandLink).not.toHaveBeenCalled()
+=======
+  if (!target.startsWith('mac-')) expect(state.commandLink).not.toHaveBeenCalled()
+>>>>>>> dsh-v0.3.0-rc.2
   else expect(state.commandLink).toHaveBeenCalledWith(join(runtime, 'cli'), target === 'mac-arm64' ? 'arm64' : 'x64', '12.0')
   if (linux) {
     expect(state.execFileSync).toHaveBeenCalledWith(

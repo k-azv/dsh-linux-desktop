@@ -20,12 +20,22 @@ function fixture(platform: 'darwin' | 'win32' | 'linux' = process.platform === '
     await rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
   })
   const application = join(root, 'Application 中文 with spaces.app')
+<<<<<<< HEAD
   const resources = join(application, ...platform === 'darwin' ? ['Contents', 'Resources'] : ['resources'])
   const cli = join(resources, 'runtime', 'cli')
   prepareDesktopCli(cli, platform)
   const electron = platform === 'linux'
     ? join(resources, 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin', 'node')
     : join(application, ...platform === 'darwin' ? ['Contents', 'MacOS', 'DeepSeek Harness'] : ['DeepSeek Harness.exe'])
+=======
+  const platform = process.platform
+  if (platform !== 'darwin' && platform !== 'linux' && platform !== 'win32') throw new Error(`unsupported test host ${platform}`)
+  const resources = join(application, ...platform === 'darwin' ? ['Contents', 'Resources'] : ['resources'])
+  const cli = join(resources, 'runtime', 'cli')
+  prepareDesktopCli(cli, platform)
+  const executablePath = { darwin: ['Contents', 'MacOS', 'DeepSeek Harness'], linux: ['deepseek-harness'], win32: ['DeepSeek Harness.exe'] }[platform]
+  const electron = join(application, ...executablePath)
+>>>>>>> dsh-v0.3.0-rc.2
   mkdirSync(dirname(electron), { recursive: true })
   if (platform === 'win32') copyFileSync(process.execPath, electron)
   else symlinkSync(process.execPath, electron)
